@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Muhammadislom Rustamjanov — Shaxsiy veb-sayt</title>
+<meta name="claude:search" content="Muhammadislom Rustamjanovning futbolga bagʻishlangan shaxsiy veb-sayti. Koʻk rangli futbol maydoni uslubidagi bosh sahifa, formatsiya sxemasi va ikkita kichik oʻyin (toʻp tepish va penalti) bor. Futbol muxlisi vizitkasiga oʻxshaydi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Onest:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef3fb;--card:#ffffff;--text:#0e1f3d;--muted:#4a5d7e;--line:#cdd8ea;--grass:#1747c2;--grass2:#1d56e0;--chalk:#f5f8ff;--card-y:#f7d117;--ink:#0a1633;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09132a;--card:#102042;--text:#eaf0fc;--muted:#9db0d3;--line:#223a66}}
+:root[data-theme="dark"]{--bg:#09132a;--card:#102042;--text:#eaf0fc;--muted:#9db0d3;--line:#223a66}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;font-size:17px}
+.display{font-family:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:.5px}
+.hero{position:relative;overflow:hidden;color:var(--chalk);background:repeating-linear-gradient(90deg,var(--grass) 0 64px,var(--grass2) 64px 128px);padding:72px 22px 96px;min-height:560px}
+.hero::before{content:"";position:absolute;right:-140px;top:50%;width:420px;height:420px;margin-top:-210px;border:5px solid rgba(246,248,239,.55);border-radius:50%}
+.hero::after{content:"";position:absolute;right:70px;top:0;bottom:0;width:5px;background:rgba(246,248,239,.55)}
+.num{position:absolute;right:4%;bottom:-40px;font-size:clamp(220px,48vw,460px);color:transparent;-webkit-text-stroke:3px rgba(246,248,239,.35);pointer-events:none;z-index:0}
+.in{position:relative;z-index:1;max-width:900px;margin:0 auto}
+.tag{display:inline-block;background:var(--card-y);color:var(--ink);font-weight:600;font-size:15px;padding:5px 14px;border-radius:4px;transform:rotate(-2deg);margin-bottom:22px}
+h1{margin:0;font-size:clamp(54px,15vw,150px);text-shadow:0 4px 0 rgba(0,0,0,.18)}
+h1 span{display:block}
+.lead{max-width:30ch;margin:26px 0 0;font-size:20px}
+main{max-width:900px;margin:0 auto;padding:0 22px 56px}
+section{margin-top:64px}
+h2{margin:0 0 18px;font-size:clamp(36px,8vw,60px)}
+p{max-width:62ch;margin:0 0 14px}
+.two{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
+@media(min-width:760px){.two{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.facts{display:grid;gap:0;border-top:3px solid var(--text)}
+.fact{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fact b{font-family:"Big Shoulders Display",Impact,sans-serif;font-size:56px;font-weight:900;line-height:1;min-width:84px;color:var(--grass)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .fact b{color:#7fb0ff}}
+.pitch{background:var(--grass);border-radius:6px;padding:10px}
+.pitch svg{display:block;width:100%;height:auto;max-height:520px;margin:0 auto}
+.cap{font-size:14px;color:var(--muted);margin:8px 0 0}
+.game{background:var(--ink);color:var(--chalk);border-radius:10px;padding:28px 22px;text-align:center}
+.game h2{color:var(--card-y)}
+.game p{margin:0 auto 18px}
+#ball{font-size:96px;line-height:1;background:none;border:0;cursor:pointer;padding:8px 16px;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#ball:focus-visible{outline:3px solid var(--card-y);outline-offset:4px}
+#ball.hit{animation:pop .22s ease-out}
+@keyframes pop{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-26px) scale(1.12) rotate(25deg)}100%{transform:translateY(0) scale(1)}}
+.score{font-size:72px;margin:6px 0 0}
+.msg{min-height:1.6em;margin:6px auto 0;color:#cfdcf5}
+.best{font-size:15px;color:#9db0d3;margin:0 auto}
+.why{padding:0;margin:0;list-style:none;display:grid;gap:12px}
+.why li{background:var(--card);border-left:8px solid var(--card-y);padding:16px 18px;border-radius:0 8px 8px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pen{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px 22px}
+.goal{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,84px);gap:6px;max-width:420px;margin:18px 0 0;padding:6px;border:5px solid var(--text);border-bottom:0;background:repeating-linear-gradient(45deg,transparent 0 8px,var(--line) 8px 9px)}
+.zone{font-size:40px;line-height:1;border:2px dashed var(--muted);background:transparent;border-radius:6px;cursor:pointer;color:var(--text);touch-action:manipulation}
+.zone:hover:not(:disabled),.zone:focus-visible{background:rgba(247,209,23,.35);outline:none}
+.zone:disabled{cursor:default}
+.grass{height:6px;max-width:420px;background:var(--grass);margin-bottom:14px}
+.pstat{font-size:20px;font-weight:600;margin:0 0 4px}
+.pmsg{min-height:1.7em;margin:0 0 12px}
+.again{display:none;font:inherit;font-weight:600;background:var(--card-y);color:#0a1633;border:0;border-radius:6px;padding:10px 18px;cursor:pointer}
+.again:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.call{display:inline-block;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(30px,8vw,48px);line-height:1.1;letter-spacing:.5px;color:#0a1633;background:var(--card-y);text-decoration:none;padding:14px 24px;border-radius:8px}
+.call:hover{filter:brightness(.95)}
+.call:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.hero .call{margin-top:24px;font-size:clamp(24px,6vw,34px);padding:10px 18px}
+.mail{display:block;margin-top:16px;font-weight:600;font-size:19px;color:inherit;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.mail:focus-visible{outline:3px solid var(--card-y);outline-offset:3px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 22px 40px}
+@media(prefers-reduced-motion:reduce){#ball.hit{animation:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="num display" aria-hidden="true">10</div>
+<div class="in">
+<span class="tag">Shaxsiy veb-saytim</span>
+<h1 class="display"><span>Muhammadislom</span><span>Rustamjanov</span></h1>
+<p class="lead">Assalomu alaykum! Bu yerda men eng sevgan oʻyin — futbol haqida yozaman.</p>
+<a class="call" href="tel:+998957251290">+998 95 725 12 90</a>
+<a class="mail" href="mailto:muhammadislomrustamjanov@gmail.com">muhammadislomrustamjanov@gmail.com</a>
+</div>
+</header>
+
+<main>
+<section>
+<div class="two">
+<div>
+<h2 class="display">Futbol haqida</h2>
+<p>Futbol — butun dunyoda millionlab odamlar sevadigan jamoaviy oʻyin. Unga bir toʻp, ochiq maydon va doʻstlar yetarli, shuning uchun u hovlidan tortib katta stadionlargacha hamma joyda oʻynaladi.</p>
+<p>Maqsad oddiy: toʻpni raqib darvozasiga kiritish. Lekin har bir oʻyin boshqacha va oxirgi daqiqagacha nima boʻlishi nomaʼlum.</p>
+<div class="facts">
+<div class="fact"><b>11</b><span>ta futbolchi maydonda jamoa uchun oʻynaydi</span></div>
+<div class="fact"><b>90</b><span>daqiqa: ikki taym, har biri 45 daqiqa</span></div>
+<div class="fact"><b>4</b><span>yilda bir marta Jahon chempionati boʻladi</span></div>
+</div>
+</div>
+<div>
+<div class="pitch">
+<svg viewBox="0 0 200 300" role="img" aria-label="4-3-3 formatsiyasi: toʻrtta himoyachi, uchta yarim himoyachi, uchta hujumchi va darvozabon">
+<g fill="none" stroke="#f6f8ef" stroke-width="2" opacity=".85"><rect x="6" y="6" width="188" height="288"/><line x1="6" y1="150" x2="194" y2="150"/><circle cx="100" cy="150" r="28"/><rect x="48" y="6" width="104" height="44"/><rect x="48" y="250" width="104" height="44"/></g>
+<g fill="#f6f8ef"><circle cx="35" cy="215" r="8"/><circle cx="80" cy="222" r="8"/><circle cx="120" cy="222" r="8"/><circle cx="165" cy="215" r="8"/><circle cx="45" cy="150" r="8"/><circle cx="100" cy="158" r="8"/><circle cx="155" cy="150" r="8"/><circle cx="38" cy="82" r="8"/><circle cx="100" cy="68" r="8"/><circle cx="162" cy="82" r="8"/></g>
+<circle cx="100" cy="274" r="8" fill="#f7d117"/>
+</svg>
+</div>
+<p class="cap">4-3-3 formatsiyasi: 4 himoyachi, 3 yarim himoyachi, 3 hujumchi va darvozabon (sariq).</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="game">
+<h2 class="display">Toʻpni yerga tushirma!</h2>
+<p>Toʻpga ketma-ket bos. Bir soniyadan ortiq kutsang, toʻp yerga tushadi.</p>
+<button id="ball" type="button" aria-label="Toʻpni tepish">⚽</button>
+<div class="score display" id="score" aria-live="polite">0</div>
+<p class="msg" id="msg"></p>
+<p class="best" id="best"></p>
+</div>
+</section>
+
+<section>
+<div class="pen">
+<h2 class="display">Penalti oʻyini</h2>
+<p>Darvozaning bir burchagini tanla va toʻpni ur. Darvozabon ham tasodifiy burchakka tashlanadi. 5 ta zarbadan nechta gol urasan?</p>
+<p class="pstat" id="pstat">Zarba: 0 / 5, gol: 0</p>
+<p class="pmsg" id="pmsg" aria-live="polite"></p>
+<div class="goal" id="goal">
+<button class="zone" type="button" aria-label="Yuqori chap"></button>
+<button class="zone" type="button" aria-label="Yuqori oʻrta"></button>
+<button class="zone" type="button" aria-label="Yuqori oʻng"></button>
+<button class="zone" type="button" aria-label="Pastki chap"></button>
+<button class="zone" type="button" aria-label="Pastki oʻrta"></button>
+<button class="zone" type="button" aria-label="Pastki oʻng"></button>
+</div>
+<div class="grass"></div>
+<button class="again" id="again" type="button">Qaytadan oʻynash</button>
+</div>
+</section>
+
+<section>
+<h2 class="display">Nega futbol yoqadi?</h2>
+<ul class="why">
+<li>Jamoa boʻlib oʻynash va gʻalaba uchun birga kurashish.</li>
+<li>Har bir oʻyinda kutilmagan lahzalar va goʻzal gollar.</li>
+<li>Doʻstlar bilan maydonga chiqish va oʻyinni birga tomosha qilish.</li>
+<li>Sogʻlom hayot va jismoniy faollik.</li>
+</ul>
+</section>
+</main>
+<footer>© 2026 Muhammadislom Rustamjanov</footer>
+
+<script>
+(function(){
+var ball=document.getElementById('ball'),sc=document.getElementById('score'),msg=document.getElementById('msg'),bestEl=document.getElementById('best');
+var n=0,best=0,t=null,KEY='mr-juggle-best';
+try{best=parseInt(localStorage.getItem(KEY),10)||0}catch(e){}
+function showBest(){bestEl.textContent=best?'Eng yaxshi natija: '+best:''}
+showBest();
+function drop(){
+  if(n>0){
+    msg.textContent='Toʻp yerga tushdi! Natija: '+n;
+    if(n>best){best=n;try{localStorage.setItem(KEY,String(best))}catch(e){}msg.textContent+=' — yangi rekord!';showBest()}
+  }
+  n=0;sc.textContent='0';t=null;
+}
+ball.addEventListener('click',function(){
+  n++;sc.textContent=n;msg.textContent='';
+  ball.classList.remove('hit');void ball.offsetWidth;ball.classList.add('hit');
+  clearTimeout(t);t=setTimeout(drop,1000);
+});
+})();
+(function(){
+var zones=[].slice.call(document.querySelectorAll('.zone')),stat=document.getElementById('pstat'),pm=document.getElementById('pmsg'),again=document.getElementById('again');
+var TOTAL=5,shots=0,goals=0,busy=false;
+function setStat(){stat.textContent='Zarba: '+shots+' / '+TOTAL+', gol: '+goals}
+function wipe(){zones.forEach(function(z){z.textContent=''})}
+function lock(v){zones.forEach(function(z){z.disabled=v})}
+zones.forEach(function(z,i){
+  z.addEventListener('click',function(){
+    if(busy||shots>=TOTAL)return;
+    busy=true;lock(true);
+    var k=Math.floor(Math.random()*6);
+    shots++;
+    if(k===i){pm.textContent='Darvozabon ushlab qoldi!';zones[k].textContent='\uD83E\uDDE4'}
+    else{goals++;pm.textContent='Gol! Zoʻr zarba!';zones[k].textContent='\uD83E\uDDE4';z.textContent='\u26BD'}
+    setStat();
+    setTimeout(function(){
+      wipe();busy=false;
+      if(shots>=TOTAL){
+        pm.textContent='Tugadi! '+TOTAL+' ta zarbadan '+goals+' tasi gol boʻldi.'+(goals>=4?' Ajoyib natija!':goals>=2?' Yomon emas!':' Keyingi safar yaxshiroq boʻladi.');
+        again.style.display='inline-block';again.focus();
+      }else{lock(false)}
+    },1000);
+  });
+});
+again.addEventListener('click',function(){shots=0;goals=0;pm.textContent='';again.style.display='none';setStat();lock(false)});
+})();
+</script>
+</body>
+</html>
